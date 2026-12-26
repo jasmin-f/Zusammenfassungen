@@ -24,23 +24,23 @@
 ==== ThemeProvider Context
 
 #grid(
-    columns: (auto, 55%),
-    gutter: 0em,
-    [
-        ```tsx
-        export const ContextDemo = () => {
-        return ( <ThemeProvider>
-                    <h1>useContext</h1>
-                    <ThemeTitle />
-                    <ThemeButton />
-                </ThemeProvider>  );
-        ```
-    ],
-    [
-        #v(-4em)
-        #image("/WE2/assets/themeprovider.svg")
-        #v(-4em)
-    ],
+  columns: (auto, 55%),
+  gutter: 0em,
+  [
+    ```tsx
+    export const ContextDemo = () => {
+    return ( <ThemeProvider>
+                <h1>useContext</h1>
+                <ThemeTitle />
+                <ThemeButton />
+            </ThemeProvider>  );
+    ```
+  ],
+  [
+    #v(-4em)
+    #image("/WE2/assets/themeprovider.svg")
+    #v(-4em)
+  ],
 )
 
 ```tsx
@@ -74,8 +74,8 @@ export const ThemeProvider = ( { children }: { children: ReactNode } ) => {
 ```
 
 / Warum die Unterteilung in zwei Files (ThemeContext, ThemeProvider)?:
-    `eslint(react-refresh/only-export-components)`
-    Der Grund ist, dass das Hot Module Reloading "fast refresh" von Vite kaputtgeht, wenn man man in Komponentenfiles (.tsx) Funktionen exportiert.
+  `eslint(react-refresh/only-export-components)`
+  Der Grund ist, dass das Hot Module Reloading "fast refresh" von Vite kaputtgeht, wenn man man in Komponentenfiles (.tsx) Funktionen exportiert.
 
 = Zustand / State Management
 Ein State-Management …
@@ -106,31 +106,18 @@ authActions.updateProfile({ displayName: 'Jasmin :)' })
 ```
 
 == Zustand (state management) vs Context API
-/ Welche Vor- und Nachteile:
-    _Zustand:_ zentraler, kein Context Provider nötig
-    _Context:_ gut um Prop passing zu ersetzen, einfacher
-/ Einfacher zu verwenden? Und warum?:
-    Zustand, kein React Komponent `ContextProvider` nötig
-/ Welchen Ansatz würden Sie in einem Projekt verwenden? Und warum?:
-    Zustand, skalierbarer. Context nur, wenn es sich ergibt mit prop passing
-/ Welcher Ansatz ist performanter? Und warum?:
-    Bei Zustand werden nur die Komponenten neu gerendert, die den geänderten State nutzen.
-/ Welcher Ansatz ist einfacher zu testen? Und warum?:
-    _Zustand_, ist global und deshalb immer zugreifbar. Bei context muss es einen Context Provider haben.
-    "Der Store ist unabhängig von React-Komponenten."
-
 / Vorteile:
-    _Zustand:_ zentral/global, kein Context Provider nötig, einfacher für State-Management. Wartbarkeit, Struktur, Performance, gut skalierbar
-    _Context:_ vorinstalliert (keine library nötig), gut um Prop passing zu ersetzen, wenige Werte (Theme) die sich wenig ändern.
+  _Zustand:_ zentral/global, kein Context Provider nötig, einfacher für State-Management. Wartbarkeit, Struktur, Performance, gut skalierbar
+  _Context:_ vorinstalliert (keine library nötig), gut um Prop passing zu ersetzen, wenige Werte (Theme) die sich wenig ändern.
 / Nachteile:
-    _Zustand:_ zusätzliche Libraries, je nach Lösung mehr Boilerplate Code, schwieriger zu lernen
-    _Context:_ bei komplexen Anwendungen schnell unübersichtlich, weniger Performance (unnötige Re-renders)
+  _Zustand:_ zusätzliche Libraries, je nach Lösung mehr Boilerplate Code, schwieriger zu lernen
+  _Context:_ bei komplexen Anwendungen schnell unübersichtlich, weniger Performance (unnötige Re-renders)
 / Einfacher zu verwenden? Und warum?:
-    Zustand, kein React Komponent `ContextProvider` nötig
+  Zustand, kein React Komponent `ContextProvider` nötig
 / Welchen Ansatz würden Sie in einem Projekt verwenden? Und warum?:
-    Zustand, skalierbarer. Context nur, wenn es sich ergibt mit prop passing
+  Zustand, skalierbarer. Context nur, wenn es sich ergibt mit prop passing
 / Welcher Ansatz ist performanter? Und warum?:
-    Bei Zustand werden nur die Komponenten neu gerendert, die den geänderten "State" nutzen.
+  Bei Zustand werden nur die Komponenten neu gerendert, die den geänderten "State" nutzen.
 / Welcher Ansatz ist einfacher zu testen? Und warum?:
-    _Zustand_, ist global und deshalb immer zugreifbar. Bei _Context_ ist Provider Wrapper nötigt.
-    "Der Store ist unabhängig von React-Komponenten."
+  _Zustand_, ist global und deshalb immer zugreifbar. Bei _Context_ ist Provider Wrapper nötig.
+  "Der Store ist unabhängig von React-Komponenten."
